@@ -1,189 +1,61 @@
-import { Fragment, useCallback, useEffect, useRef, useState, type ComponentType, type ReactNode } from 'react'
+import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
-import { ArrowUpRight, X, Ticket, Robot, FlowArrow, CursorClick } from '@/components/slab'
-import { FlowIcon, PlanIcon, GlobeIcon, SparkIcon, DeviceIcon } from './ProjectIcons'
-import { AutomationsPanel, PlanPanel, TicketingPanel, FrameworkPanel, WorkflowPanel, BarrelPanel, AIWindow, AppsWindow } from './ProjectPanels'
-import { gymFunnel, bookingFunnel, websiteFunnel, type Funnel } from '@/data/funnels'
-import { mobileApps } from '@/data/projects'
-import { aiStack, type StackNode } from '@/data/ai-stack'
+import { ArrowUpRight, X, CursorClick, CheckCircle } from '@/components/slab'
+import { projects, type Project, type ProjectCat } from '@/data/projects'
 import { useIsPhone } from '@/hooks/useMediaQuery'
 
 /**
- * Projects, as one viewport in Home's bento language: a glass panel of six
- * cards, each previewing its own body of work with a live inner track, each
- * opening the work itself in a near-fullscreen dialog (see ProjectPanels for
- * the first three; the rest are the sections the long page used to stack).
- *
- * The dialog is a portal at z 8000, under the funnel preview (9000) so the
- * barrel's own "open this page" dialog can still stack on top of it.
+ * Projects: one card per entry in src/data/projects.ts, each opening its
+ * details in a near-fullscreen dialog. Entries with screenshots get a wide
+ * card with a moving reel; the rest show their topics. The grid adds rows as
+ * the list grows, so a new project is a data edit only.
  */
-type Project = {
-  id: string
-  index: string
-  title: string
-  desc: string
-  Icon: ComponentType<{ size?: number }>
-  eyebrow: string
-  Section: ComponentType
-  span?: 2
-  /** Open Builds style: a small orange kicker above the title. */
-  kicker?: string
-  /** Real marks of what the work was built in; replaces the icon tile. */
-  logos?: string[]
-  Preview: ComponentType
-  /** Phone filter bucket. */
-  cat: Cat
-}
 
-type Cat = 'work' | 'sites' | 'apps' | 'ai'
-const FILTERS: { key: Cat | 'all'; label: string }[] = [
+const FILTERS: { key: ProjectCat | 'all'; label: string }[] = [
   { key: 'all', label: 'All' },
-  { key: 'work', label: 'Work' },
-  { key: 'sites', label: 'Sites' },
-  { key: 'apps', label: 'Apps' },
-  { key: 'ai', label: 'AI' },
-]
-
-/** Example tool marks, from public/icons. Swap for what you build with. */
-const GHL = '/icons/gohighlevel.png'
-const CLAUDE_CODE = '/icons/claude-code-logo.png'
-const CODEX = '/icons/ai/codex.svg'
-const HERMES = '/icons/ai/hermes.svg'
-const PLAY = '/icons/ai/googleplay.svg'
-const CHROME = '/icons/ai/googlechrome.svg'
-const EXPO = '/icons/ai/expo.svg'
-
-const WF_SHOTS = ['project-1.jpg', 'project-2.jpg', 'project-3.jpg', 'project-4.jpg'].map(
-  (f) => `/placeholders/${f}`,
-)
-
-const FUNNEL_SHOTS = [gymFunnel[0], bookingFunnel[0], websiteFunnel[0]].filter(Boolean)
-const thumbSrc = (f: Funnel) => `/${f.dir ?? 'funnels'}/thumbs/${f.file.replace('.html', '.jpeg')}`
-
-const APP_SHOTS = [
-  ...mobileApps.map((a) => a.imageSrc).filter((s): s is string => !!s),
-  '/placeholders/extension-1.jpg',
-  '/placeholders/extension-2.jpg',
-]
-
-const BUILD_DESC = 'PLACEHOLDER - tell me what to put here: two lines on what this project is and the result it got.'
-
-/** The three featured builds: each its own card in the stack, each its own
- *  pop-up. */
-const BUILDS: Project[] = [
-  { id: 'ticketing', cat: 'work', index: '03', kicker: 'Placeholder category', title: 'Featured Project One', desc: BUILD_DESC, Icon: () => <Ticket size={20} weight="duotone" />, logos: [GHL], eyebrow: 'Featured build', Section: TicketingPanel, Preview: () => null },
-  { id: 'framework', cat: 'ai', index: '04', kicker: 'Placeholder category', title: 'Featured Project Two', desc: BUILD_DESC, Icon: () => <Robot size={20} weight="duotone" />, logos: [CLAUDE_CODE], eyebrow: 'Featured build', Section: FrameworkPanel, Preview: () => null },
-  { id: 'workflow', cat: 'ai', index: '05', kicker: 'Placeholder category', title: 'Featured Project Three', desc: BUILD_DESC, Icon: () => <FlowArrow size={20} weight="duotone" />, logos: [CLAUDE_CODE, CODEX, HERMES], eyebrow: 'Featured build', Section: WorkflowPanel, Preview: () => null },
-]
-
-const leaves = (n: StackNode): StackNode[] => (n.children?.length ? n.children.flatMap(leaves) : [n])
-const AI_LEAVES = leaves(aiStack)
-
-/* ---------- Previews ---------- */
-
-function WorkflowsPreview() {
-  return (
-    <div className="bento__media bento__reel" aria-hidden="true">
-      <div className="bento__reel-track">
-        {[...WF_SHOTS, ...WF_SHOTS].map((src, i) => (
-          <span key={i} className="bento__shot">
-            <img src={src} alt="" loading="lazy" decoding="async" />
-          </span>
-        ))}
-      </div>
-    </div>
-  )
-}
-
-/** A paper mock of the plan document, the way SamplePlan previews it. */
-function PlanPreview() {
-  return (
-    <div className="bento__media bento__doc" aria-hidden="true">
-      <span className="bento__doc-eyebrow">Placeholder document</span>
-      <span className="bento__doc-title">Your document title here.</span>
-      <span className="bento__doc-flow">
-        <i>Step</i>
-        <i>Step</i>
-        <i>Step?</i>
-        <i className="is-on">Result</i>
-      </span>
-      <span className="bento__doc-line" />
-      <span className="bento__doc-line bento__doc-line--short" />
-    </div>
-  )
-}
-
-/** The three builds as Open Builds rows: plate, eyebrow, title, arrow. */
-function FunnelsPreview() {
-  return (
-    <div className="bento__media bento__fan" aria-hidden="true">
-      {FUNNEL_SHOTS.map((f, i) => (
-        <span key={f.file} className="bento__photo bento__photo--page" style={{ ['--i' as string]: i }}>
-          <img src={thumbSrc(f)} alt="" loading="lazy" decoding="async" />
-        </span>
-      ))}
-    </div>
-  )
-}
-
-function AIPreview() {
-  const half = Math.ceil(AI_LEAVES.length / 2)
-  const rows = [AI_LEAVES.slice(0, half), AI_LEAVES.slice(half)]
-  return (
-    <div className="bento__media bento__chips" aria-hidden="true">
-      {rows.map((row, r) => (
-        <div key={r} className="bento__chip-row" data-dir={r ? 'right' : 'left'}>
-          <div className="bento__chip-track">
-            {[...row, ...row].map((n, i) => (
-              <span key={`${n.id}-${i}`} className="bento__chip" data-status={n.status}>
-                <n.Icon size={15} weight="duotone" />
-                {n.name}
-              </span>
-            ))}
-          </div>
-        </div>
-      ))}
-    </div>
-  )
-}
-
-function AppsPreview() {
-  return (
-    <div className="bento__media bento__reel bento__reel--row" aria-hidden="true">
-      <div className="bento__reel-track">
-        {[...APP_SHOTS, ...APP_SHOTS].map((src, i) => (
-          <span key={i} className="bento__shot bento__shot--app">
-            <img src={src} alt="" loading="lazy" decoding="async" />
-          </span>
-        ))}
-      </div>
-    </div>
-  )
-}
-
-const PROJECTS: Project[] = [
-  { id: 'workflows', cat: 'work', index: '01', title: 'Project Title', desc: 'PLACEHOLDER - tell me what to put here: what these screens show.', Icon: FlowIcon, logos: [GHL], eyebrow: 'Screenshots', Section: AutomationsPanel, span: 2, Preview: WorkflowsPreview },
-  { id: 'plan', cat: 'work', index: '02', title: 'Sample Document', desc: 'PLACEHOLDER - tell me what to put here: the document this opens.', Icon: PlanIcon, logos: [GHL], eyebrow: 'Sample document', Section: PlanPanel, Preview: PlanPreview },
-  { id: 'funnels', cat: 'sites', index: '06', title: 'Pages and sites', desc: 'PLACEHOLDER - the pages in this reel. Spin the reel.', Icon: GlobeIcon, logos: [GHL], eyebrow: 'Pages and sites', Section: BarrelPanel, Preview: FunnelsPreview },
-  { id: 'ai', cat: 'ai', index: '07', title: 'Your systems title here', desc: 'PLACEHOLDER - tell me what to put here: the systems you run.', Icon: SparkIcon, logos: [CLAUDE_CODE, CODEX, HERMES], eyebrow: 'Your systems', Section: AIWindow, Preview: AIPreview },
-  { id: 'apps', cat: 'apps', index: '08', title: 'Apps and tools', desc: 'PLACEHOLDER - tell me what to put here: the apps and tools you ship.', Icon: DeviceIcon, logos: [PLAY, EXPO, CHROME], eyebrow: 'Your apps', Section: AppsWindow, span: 2, Preview: AppsPreview },
+  { key: 'software', label: 'Software' },
+  { key: 'stem', label: 'STEM' },
+  { key: 'teaching', label: 'Teaching' },
 ]
 
 /** The icon tile, or the real marks stacked horizontally in its place. */
-function Marks({ p, size = 22 }: { p: Project; size?: number }) {
+function Marks({ p }: { p: Project }) {
   if (!p.logos?.length) {
     return (
-      <span className="bento__icon">
-        <p.Icon size={size} />
+      <span className="bento__icon pf-icon">
+        <p.Icon size={22} weight="fill" aria-hidden="true" />
       </span>
     )
   }
   return (
     <span className="bento__logos" aria-hidden="true">
-      {p.logos.map((src) => (
-        <span key={src} className="bento__logo">
-          <img src={src} alt="" width={22} height={22} decoding="async" />
+      {p.logos.map((l) => (
+        <span key={l.name} className="bento__logo">
+          <img src={l.icon} alt="" width={22} height={22} decoding="async" />
         </span>
+      ))}
+    </span>
+  )
+}
+
+function Preview({ p }: { p: Project }) {
+  if (p.images?.length) {
+    return (
+      <span className="bento__media bento__reel" aria-hidden="true">
+        <span className="bento__reel-track">
+          {[...p.images, ...p.images].map((im, i) => (
+            <span key={i} className="bento__shot">
+              <img src={im.src} alt="" loading="lazy" decoding="async" />
+            </span>
+          ))}
+        </span>
+      </span>
+    )
+  }
+  return (
+    <span className="bento__media pf-tags" aria-hidden="true">
+      {p.tags.map((t) => (
+        <span key={t} className="bento__chip">{t}</span>
       ))}
     </span>
   )
@@ -191,7 +63,7 @@ function Marks({ p, size = 22 }: { p: Project; size?: number }) {
 
 /* ---------- Dialog ----------
    A backdrop, a close button in the corner, and the work. No panel, no
-   header: each Section brings its own window (or, for the strip, none). */
+   header: ProjectDetail brings its own window. */
 function ProjectModal({ project, onClose, children }: { project: Project; onClose: () => void; children: ReactNode }) {
   const closeRef = useRef<HTMLButtonElement>(null)
 
@@ -227,82 +99,81 @@ function ProjectModal({ project, onClose, children }: { project: Project; onClos
   )
 }
 
+/** What the dialog shows: the story on one side, the screenshots below. */
+function ProjectDetail({ p }: { p: Project }) {
+  return (
+    <div className="ppanel ppanel--window">
+      <div className="ppanel__bar">
+        <span className="ppanel__dots" aria-hidden="true">
+          <i />
+          <i />
+          <i />
+        </span>
+        <span className="ppanel__url">
+          <span className="ppanel__url-host">{p.title}</span>
+        </span>
+      </div>
+      <div className="ppanel__scroll" tabIndex={0} role="region" aria-label={`${p.title} details`}>
+        <article className="pf-detail">
+          <header className="pf-detail__head">
+            <span className="pgrid__eyebrow">{p.kicker}</span>
+            <h2 className="pf-detail__title">{p.title}</h2>
+            <p className="pf-detail__about">{p.about}</p>
+            <ul className="tgrid__client-tags" role="list">
+              {p.tags.map((t) => (
+                <li key={t} className="tgrid__client-tag">{t}</li>
+              ))}
+            </ul>
+            {p.link && (
+              <a className="home__cta pf-detail__link" href={p.link.href} target="_blank" rel="noopener noreferrer">
+                {p.link.label}
+                <ArrowUpRight size={16} weight="bold" aria-hidden="true" />
+              </a>
+            )}
+          </header>
+          <ul className="pf-detail__points" role="list">
+            {p.points.map((pt) => (
+              <li key={pt}>
+                <CheckCircle size={20} weight="duotone" aria-hidden="true" />
+                <span>{pt}</span>
+              </li>
+            ))}
+          </ul>
+          {p.images && (
+            <div className="pf-detail__shots">
+              {p.images.map((im) => (
+                <img key={im.src} src={im.src} alt={im.alt} width={1280} height={800} loading="lazy" decoding="async" />
+              ))}
+            </div>
+          )}
+        </article>
+      </div>
+    </div>
+  )
+}
+
 /* ---------- The page ---------- */
 
 export default function ProjectsGrid() {
   const [open, setOpen] = useState<Project | null>(null)
   const phone = useIsPhone()
-  const [cat, setCat] = useState<Cat | 'all'>('all')
-  const keep = (p: Project) => !phone || cat === 'all' || p.cat === cat
-  const projects = PROJECTS.filter(keep)
-  const builds = BUILDS.filter(keep)
+  const [cat, setCat] = useState<ProjectCat | 'all'>('all')
+  const shown = projects.filter((p) => !phone || cat === 'all' || p.cat === cat)
   const triggerRef = useRef<HTMLElement | null>(null)
 
-  const show = useCallback((p: Project, el: HTMLElement) => {
-    triggerRef.current = el
-    setOpen(p)
-  }, [])
   const close = useCallback(() => {
     setOpen(null)
     requestAnimationFrame(() => triggerRef.current?.focus())
   }, [])
 
-  const stack = builds.length > 0 ? (
-    <div className="bento__stack">
-
-        {builds.map((b) => (
-
-          <button
-
-            key={b.id}
-
-            type="button"
-
-            className="bento__card bento__card--btn bento__card--build"
-
-            onClick={(e) => show(b, e.currentTarget)}
-
-            aria-haspopup="dialog"
-
-          >
-
-            <span className="bento__build-plate">
-
-              {b.logos?.length ? <img src={b.logos[0]} alt="" width={22} height={22} /> : <b.Icon />}
-
-            </span>
-
-            <span className="bento__build-text">
-
-              <span className="bento__kicker">{b.kicker}</span>
-
-              <span className="bento__build-title">{b.title}</span>
-
-              <span className="bento__build-desc">{b.desc}</span>
-
-            </span>
-
-            <span className="bento__build-arrow">
-
-              <ArrowUpRight size={13} weight="bold" aria-hidden="true" />
-
-            </span>
-
-          </button>
-
-        ))}
-
-      </div>
-  ) : null
-
   return (
-    <section className="pgrid" aria-labelledby="projects-title">
+    <section className="pgrid pf-projects" aria-labelledby="projects-title">
       <header className="pgrid__head">
         <span className="pgrid__eyebrow">Projects</span>
         <h1 className="pgrid__title" id="projects-title">
-          Your projects headline goes right here.
+          Built for work, for class and for students.
         </h1>
-        <p className="pgrid__lede">PLACEHOLDER - tell me what to put here: one line on the work below. Open a card to see it full size.</p>
+        <p className="pgrid__lede">Software I have made and the STEM work I have led. Open a card for the details.</p>
       </header>
 
       {phone && (
@@ -322,40 +193,38 @@ export default function ProjectsGrid() {
       )}
 
       <div className="home__glass pgrid__glass">
-        {/* Hung on the sheet's top edge so it reads as a tag on the container,
-            not a seventh card. aria-hidden: the lede already says it. */}
         <span className="pgrid__hint" aria-hidden="true">
           <CursorClick size={14} weight="duotone" />
           Click a card to open it
         </span>
         <div className="bento bento--projects">
-          {projects.map((p) => (
-            <Fragment key={p.id}>
+          {shown.map((p) => (
             <button
+              key={p.id}
               type="button"
-              className={`bento__card bento__card--btn${p.span === 2 ? ' bento__card--wide' : ''}`}
-              data-id={p.id}
-              onClick={(e) => show(p, e.currentTarget)}
+              className={`bento__card bento__card--btn${p.images?.length ? ' bento__card--wide' : ''}`}
+              onClick={(e) => {
+                triggerRef.current = e.currentTarget
+                setOpen(p)
+              }}
               aria-haspopup="dialog"
             >
               <span className="bento__head">
                 <Marks p={p} />
+                <span className="bento__kicker">{p.kicker}</span>
                 <span className="bento__title">{p.title}</span>
                 <span className="bento__desc">{p.desc}</span>
                 <ArrowUpRight size={15} weight="bold" aria-hidden="true" className="bento__arrow" />
               </span>
-              <p.Preview />
+              <Preview p={p} />
             </button>
-            {p.id === 'plan' && stack}
-            </Fragment>
           ))}
-          {!projects.some((p) => p.id === 'plan') && stack}
         </div>
       </div>
 
       {open && (
         <ProjectModal project={open} onClose={close}>
-          <open.Section />
+          <ProjectDetail p={open} />
         </ProjectModal>
       )}
     </section>

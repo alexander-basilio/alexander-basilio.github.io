@@ -8,15 +8,13 @@ import { restorePerfTier } from '@/lib/perf'
 import { restorePrefs } from '@/lib/a11y'
 
 // Every route but Home is its own chunk: the first visit only pays for Home.
-const ProjectsView = lazy(() => import('@/views/ProjectsView'))
-const ServicesView = lazy(() => import('@/views/ServicesView'))
-const ShowcaseView = lazy(() => import('@/views/ShowcaseView'))
-const TestimonialsGrid = lazy(() => import('@/components/TestimonialsGrid'))
+const ProjectsGrid = lazy(() => import('@/components/ProjectsGrid'))
+const TeachingGrid = lazy(() => import('@/components/TeachingGrid'))
+const ExperienceGrid = lazy(() => import('@/components/ExperienceGrid'))
+const AwardsGrid = lazy(() => import('@/components/AwardsGrid'))
 const AboutGrid = lazy(() => import('@/components/AboutGrid'))
 const ContactGrid = lazy(() => import('@/components/ContactGrid'))
 const Privacy = lazy(() => import('@/components/Privacy'))
-const ToS = lazy(() => import('@/components/ToS'))
-const ThankYou = lazy(() => import('@/components/ThankYou'))
 import './styles/tokens.css'
 import './styles/global.css'
 import './styles/theme-glyph.css'
@@ -25,17 +23,16 @@ import './styles/theme-glyph.css'
 // equal-specificity rules are decided by source order.
 import './styles/sections.css'
 import './styles/extensions.css'
-import './styles/ai-stack.css'
 import './styles/shell.css'
 import './styles/rail.css'
 import './styles/home.css'
 import './styles/bento.css'
 import './styles/projects-grid.css'
 import './styles/services-grid.css'
-import './styles/showcase.css'
 import './styles/testimonials-grid.css'
 import './styles/about-grid.css'
 import './styles/contact-grid.css'
+import './styles/portfolio.css'
 import './styles/boot.css'
 import './styles/credentials.css'
 import './styles/testimonials.css'
@@ -64,17 +61,15 @@ createRoot(container).render(
             renders into its one scrolling panel. */}
         <Route element={<App />}>
           <Route path="/" element={<Home />} />
-          <Route path="/projects" element={<ProjectsView />} />
-          <Route path="/services" element={<ServicesView />} />
-          <Route path="/showcase" element={<ShowcaseView />} />
-          <Route path="/testimonials" element={<TestimonialsGrid />} />
+          <Route path="/projects" element={<ProjectsGrid />} />
+          <Route path="/teaching" element={<TeachingGrid />} />
+          <Route path="/experience" element={<ExperienceGrid />} />
+          <Route path="/awards" element={<AwardsGrid />} />
           <Route path="/about" element={<AboutGrid />} />
           <Route path="/contact" element={<ContactGrid />} />
         </Route>
         {/* Standalone pages: their own layout, no rail, document scroll. */}
         <Route path="/privacy" element={<Suspense fallback={null}><Privacy /></Suspense>} />
-        <Route path="/terms" element={<Suspense fallback={null}><ToS /></Suspense>} />
-        <Route path="/thank-you" element={<Suspense fallback={null}><ThankYou /></Suspense>} />
         <Route path="*" element={<NotFound />} />
       </Routes>
     </BrowserRouter>

@@ -1,30 +1,26 @@
 export type QA = { q: string; a: string }
 
-/**
- * The questions people ask before they email. One list, used by the FAQ
- * accordion on the Contact view (and the legacy long-scroll FAQ section).
- * Five questions, two or three sentences each: the accordion sits in a
- * fixed panel and more than that pushes the email row off the plate.
- */
+/** The FAQ accordion on the Contact page. Keep answers to two or three
+ *  sentences so the panel does not outgrow the form. */
 export const FAQS: QA[] = [
   {
-    q: 'What do you do?',
-    a: 'PLACEHOLDER - tell me what to put here: the kinds of work you take on, and who it is usually for.',
+    q: 'What do you teach?',
+    a: 'General Science and Practical Research in Senior High School. At college level I have taught Discrete Mathematics, Programming Logic and Design, and Digital Signal Processing.',
   },
   {
-    q: 'How fast can you start?',
-    a: 'PLACEHOLDER - tell me what to put here: your usual lead time for small fixes vs. larger projects, and your working hours.',
+    q: 'What roles interest you?',
+    a: 'I have a strong interest in higher education, especially teaching computing, engineering and research subjects.',
   },
   {
-    q: 'How much do you charge?',
-    a: 'PLACEHOLDER - tell me what to put here: how you price (hourly, per project, retainer) and how a quote is put together.',
+    q: 'Do you coach student competitions?',
+    a: 'Yes. I have coached and mentored students for STEM, science and research events, and served as a trainer and assessor for Festival of Talents qualifiers.',
+  },
+  {
+    q: 'What do you build with?',
+    a: 'Python, HTML, CSS, JavaScript, C/C++ and Arduino, plus Flutter for my point-of-sale app. The Projects page shows the work.',
   },
   {
     q: 'Where are you based?',
-    a: 'PLACEHOLDER - tell me what to put here: your location or timezone, and which client timezones you overlap with.',
-  },
-  {
-    q: 'What happens after I write?',
-    a: 'PLACEHOLDER - tell me what to put here: how fast you reply and what the next step looks like.',
+    a: 'Trece Martires City, Cavite, Philippines (GMT+8).',
   },
 ]

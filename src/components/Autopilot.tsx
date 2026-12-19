@@ -2,26 +2,25 @@ import { useEffect, useRef } from 'react'
 import gsap from 'gsap'
 import { MotionPathPlugin } from 'gsap/MotionPathPlugin'
 import {
-  Lightning,
-  EnvelopeSimple,
-  CalendarCheck,
-  Clock,
-  BellRinging,
-  VideoCamera,
-  FileText,
+  Lightbulb,
+  BookOpen,
+  Flask,
+  Cpu,
+  ChartBar,
+  Question,
+  Article,
   Trophy,
-  XCircle,
-  Hourglass,
-  Heart,
-  Plug,
-  Sparkle,
+  ArrowsClockwise,
+  ChatCircleText,
+  Signpost,
+  Quotes,
 } from '@/components/slab'
 import type { Icon } from '@/components/slab'
 
 /**
  * Autopilot
  *
- * A live example automation in a faux macOS window: node cards (play-shaped
+ * A student research project, drawn as a live flow in a faux macOS window: node cards (play-shaped
  * trigger, orange-ringed decision gate), curved SVG bezier "cables" between them, and
  * glowing orange "signal" dots that travel ALONG each cable via GSAP
  * MotionPathPlugin - so the flow visibly runs on a loop.
@@ -51,18 +50,18 @@ type FlowNode = {
 // Two tiers: the chain across the top, the outcomes fanning out just below.
 const NODES: FlowNode[] = [
   // top chain
-  { id: 'n-form',     Icon: Lightning,     title: 'Trigger',        subtitle: 'Form submitted',    x: 6,   y: 36,  variant: 'trigger' },
-  { id: 'n-email',    Icon: EnvelopeSimple, title: 'Send Email',    subtitle: 'Action',            x: 176, y: 36 },
-  { id: 'n-booked',   Icon: CalendarCheck, title: 'Update CRM',     subtitle: 'Action',            x: 346, y: 36 },
-  { id: 'n-24hr',     Icon: Clock,         title: 'Wait',           subtitle: 'Delay step',        x: 516, y: 36 },
-  { id: 'n-1hr',      Icon: BellRinging,   title: 'Reminder',       subtitle: 'Email & SMS',       x: 686, y: 36 },
-  { id: 'n-call',     Icon: VideoCamera,   title: 'Decision',       subtitle: 'Condition gate',    x: 866, y: 36, variant: 'gate' },
+  { id: 'n-form',     Icon: Lightbulb,       title: 'Question',      subtitle: 'A problem to study', x: 6,   y: 36,  variant: 'trigger' },
+  { id: 'n-email',    Icon: BookOpen,        title: 'Read',          subtitle: 'Related studies',    x: 176, y: 36 },
+  { id: 'n-booked',   Icon: Flask,           title: 'Method',        subtitle: 'Plan the test',      x: 346, y: 36 },
+  { id: 'n-24hr',     Icon: Cpu,             title: 'Gather',        subtitle: 'Lab or Arduino',     x: 516, y: 36 },
+  { id: 'n-1hr',      Icon: ChartBar,        title: 'Analyze',       subtitle: 'Jamovi',             x: 686, y: 36 },
+  { id: 'n-call',     Icon: Question,        title: 'Answered?',     subtitle: 'Check the result',   x: 866, y: 36, variant: 'gate' },
   // outcomes (one tier, fanning out of the decision gate)
-  { id: 'n-proposal', Icon: FileText,      title: 'Outcome A',      subtitle: 'Next action',       x: 56,  y: 268 },
-  { id: 'n-won',      Icon: Trophy,        title: 'Won',            subtitle: 'Goal reached',      x: 240, y: 268, variant: 'win' },
-  { id: 'n-maybe',    Icon: Hourglass,     title: 'Outcome B',      subtitle: 'Not ready yet',     x: 468, y: 268 },
-  { id: 'n-nurture',  Icon: Heart,         title: 'AI Step',        subtitle: 'Follow-up drip',    x: 652, y: 268 },
-  { id: 'n-lost',     Icon: XCircle,       title: 'Lost',           subtitle: 'Closed out',        x: 866, y: 268, variant: 'lost' },
+  { id: 'n-proposal', Icon: Article,         title: 'Write',         subtitle: 'IMRAD format',       x: 56,  y: 268 },
+  { id: 'n-won',      Icon: Trophy,          title: 'Present',       subtitle: 'Class or contest',   x: 240, y: 268, variant: 'win' },
+  { id: 'n-maybe',    Icon: ChatCircleText,  title: 'Feedback',      subtitle: 'What to improve',    x: 468, y: 268 },
+  { id: 'n-nurture',  Icon: ArrowsClockwise, title: 'Revise',        subtitle: 'Try again',          x: 652, y: 268 },
+  { id: 'n-lost',     Icon: Signpost,        title: 'New question',  subtitle: 'Also a result',      x: 866, y: 268 },
 ]
 
 type LinkKind = 'solid' | 'dash' | 'loop'
@@ -76,7 +75,7 @@ const LINKS: Link[] = [
   { from: 'n-24hr',   to: 'n-1hr' },
   { from: 'n-1hr',    to: 'n-call' },
   // a loop back to an earlier step
-  { from: 'n-1hr',    to: 'n-booked', kind: 'loop', label: 'Loop Back' },
+  { from: 'n-1hr',    to: 'n-booked', kind: 'loop', label: 'Test again' },
   // decision outcomes (dashed dispatch)
   { from: 'n-call',   to: 'n-proposal', kind: 'dash' },
   { from: 'n-call',   to: 'n-maybe',    kind: 'dash' },
@@ -87,9 +86,10 @@ const LINKS: Link[] = [
 ]
 
 export const TOOLS: { Icon: Icon; label: string }[] = [
-  { Icon: Plug,           label: 'Your CRM' },
-  { Icon: EnvelopeSimple, label: 'Email & SMS' },
-  { Icon: Sparkle,        label: 'AI Assistant' },
+  { Icon: Article,  label: 'IMRAD' },
+  { Icon: Quotes,   label: 'APA 7th' },
+  { Icon: ChartBar, label: 'Jamovi' },
+  { Icon: Cpu,      label: 'Arduino' },
 ]
 
 const SVGNS = 'http://www.w3.org/2000/svg'
@@ -340,19 +340,18 @@ export default function Autopilot({ compact = false, maxScale = 1 }: AutopilotPr
       ref={sectionRef}
       className={compact ? 'autopilot autopilot--compact' : 'autopilot'}
       id="autopilot"
-      aria-label={compact ? 'Example automation flow, end to end' : undefined}
+      aria-label={compact ? 'Student research project, start to finish' : undefined}
       aria-labelledby={compact ? undefined : 'autopilot-heading'}
       data-reveal
     >
       {!compact && (
       <header className="autopilot__head">
-        <span className="autopilot__eyebrow">Live automation</span>
+        <span className="autopilot__eyebrow">Research, step by step</span>
         <h2 id="autopilot-heading" className="autopilot__headline">
-          Your workflow, end to end.
+          From a question to a finding.
         </h2>
         <p className="autopilot__intro">
-          PLACEHOLDER - tell me what to put here: two or three sentences walking
-          through this example automation, from the trigger to each outcome.
+          How a student research project moves from a question to a finished paper.
         </p>
       </header>
       )}
@@ -364,12 +363,12 @@ export default function Autopilot({ compact = false, maxScale = 1 }: AutopilotPr
             <span className="autopilot__dot autopilot__dot--y" />
             <span className="autopilot__dot autopilot__dot--g" />
           </span>
-          <span className="autopilot__titlebar-label">Automation Workflow</span>
+          <span className="autopilot__titlebar-label">Student research project</span>
         </div>
 
         <div className="autopilot__canvas">
           <p className="autopilot__caption">
-            Your flow caption, in one short line.
+            From a question to a finding.
           </p>
 
           <div className="autopilot__board" aria-hidden="true">

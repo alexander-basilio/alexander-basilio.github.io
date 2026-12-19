@@ -1,16 +1,10 @@
 /**
- * YOUR IDENTITY - start here.
- *
- * Everything that says who you are lives in this file: name, handle, photo,
- * socials, email and the Home headline. Every value below is a PLACEHOLDER.
- * Replace the text, or hand this file to your AI assistant and tell it what
- * to put in each field.
- *
- * Page-specific copy (projects, services, testimonials, FAQs) lives in the
- * other files in src/data/ and at the top of each view component.
+ * YOUR IDENTITY - name, photo, socials, email and the Home headline.
+ * Projects live in projects.ts, jobs and schools in experience.ts, awards in
+ * awards.ts, skills in skills.ts, and the FAQ answers in faqs.ts.
  */
 
-import { Briefcase, SealCheck, Clock, type Icon } from '@/components/slab'
+import { Briefcase, SealCheck, Medal, type Icon } from '@/components/slab'
 
 export type SocialLink = {
   label: string
@@ -25,52 +19,49 @@ export type Profile = {
   name: string
   /** First name, used in "Hi, I'm ___." on About. */
   firstName: string
+  /** Line under the name. */
   handle: string
-  /** Short role line under the handle on phones. */
+  /** Short role line beside the handle on phones. */
   role: string
-  /** Square image. An SVG, WebP or PNG with a transparent background looks best. */
+  /** Square image for the rail and the phone header. */
   avatarSrc: string
-  /** Tooltip / screen-reader label on the verified tick next to your name. */
+  /** Tall photo for About and Awards. */
+  portraitSrc: string
+  /** Tooltip / screen-reader label on the tick next to the name. */
   verifiedLabel: string
   email: string
   location: string
   /** Three short proof facts shown on phones under the Home lede. */
   stats: Stat[]
   displayName: { line1: string; line2: string }
-  hero: {
-    body: string
-    portraitSrc: string
-    portraitAlt: string
-  }
+  hero: { body: string }
   socials: SocialLink[]
 }
 
 export const profile: Profile = {
-  name: 'Your Name',
-  firstName: 'Your Name',
-  handle: '@yourhandle',
-  role: 'PLACEHOLDER - your title',
-  avatarSrc: '/avatar.svg',
-  verifiedLabel: 'PLACEHOLDER - what the tick means (e.g. a certification)',
-  email: 'you@example.com',
-  location: 'PLACEHOLDER - your city or timezone',
-  // Pick any icon from https://phosphoricons.com and import it above.
+  name: 'Alexander Basilio',
+  firstName: 'Alexander',
+  handle: 'STEM Educator',
+  role: 'Computer Engineering',
+  avatarSrc: '/avatar.webp',
+  portraitSrc: '/portrait.webp',
+  verifiedLabel: 'LET Passer (TLED-ICT)',
+  email: 'alexanderbasilio08@gmail.com',
+  location: 'Trece Martires City, Cavite',
   stats: [
-    { value: '0 yrs', label: 'PLACEHOLDER', Icon: Briefcase },
-    { value: '#000', label: 'PLACEHOLDER', Icon: SealCheck },
-    { value: 'GMT+0', label: 'PLACEHOLDER', Icon: Clock },
+    { value: '5 yrs', label: 'SHS teaching', Icon: Briefcase },
+    { value: 'LET', label: 'TLED-ICT passer', Icon: SealCheck },
+    { value: 'DOST', label: 'JLSS scholar', Icon: Medal },
   ],
   // The intro types this line, then flies it into the Home headline.
-  // Keep it short: two halves, 5-8 words total.
-  displayName: { line1: 'Your headline here.', line2: 'Keep it short.' },
+  // If you change it, retune --headline-em in src/styles/mobile-pass.css.
+  displayName: { line1: 'I teach science.', line2: 'I write code.' },
   hero: {
-    body: 'PLACEHOLDER - one line on what you do and who you do it for.',
-    portraitSrc: '/avatar.svg',
-    portraitAlt: 'Portrait placeholder',
+    body: 'Computer Engineering graduate and STEM educator from Cavite. I teach science, research and programming, coach student competitors, and build apps for small businesses.',
   },
   socials: [
-    { label: 'Facebook profile', href: '#', iconPath: '/icons/facebook.svg' },
-    { label: 'LinkedIn profile', href: '#', iconPath: '/icons/linkedin.svg' },
-    { label: 'Discord profile', href: '#', iconPath: '/icons/discord.svg' },
+    { label: 'LinkedIn profile', href: 'https://www.linkedin.com/in/alexander-basilio-255b5536a', iconPath: '/icons/linkedin.svg' },
+    { label: 'GitHub profile', href: 'https://github.com/AlexBasilio1208', iconPath: '/icons/skills/github.svg' },
+    { label: 'JobStreet profile', href: 'https://ph.jobstreet.com/profiles/alexandergerimi-basilio-qgn2ld2lfm', iconPath: '/icons/skills/briefcase.svg' },
   ],
 }

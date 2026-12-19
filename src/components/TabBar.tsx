@@ -5,7 +5,7 @@ import { motionReduced } from '@/lib/a11y'
 
 /**
  * The phone navigation: a bottom tab bar with Contact as the raised action
- * in the middle. Five slots for seven routes - Showcase and Testimonials
+ * in the middle. Five slots for seven routes - Experience and Awards
  * are reached from Home's explore row and from the pages that cite them.
  *
  * One pill marks the current tab and travels to the next one, stretching
@@ -21,7 +21,7 @@ const TABS = [
   { label: 'Home', to: '/', Icon: House },
   { label: 'Work', to: '/projects', Icon: FolderOpen },
   { label: 'Contact', to: '/contact', Icon: EnvelopeSimple, primary: true },
-  { label: 'Services', to: '/services', Icon: Stack },
+  { label: 'Teaching', to: '/teaching', Icon: Stack },
   { label: 'About', to: '/about', Icon: User },
 ] as const
 

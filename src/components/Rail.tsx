@@ -6,7 +6,7 @@ import {
   HomeIcon,
   FolderIcon,
   StackIcon,
-  CupIcon,
+  BriefcaseIcon,
   StarIcon,
   UserIcon,
   MessageIcon,
@@ -28,9 +28,9 @@ import { profile } from '@/data/profile'
 export const RAIL_LINKS = [
   { label: 'Home', to: '/', Icon: HomeIcon },
   { label: 'Projects', to: '/projects', Icon: FolderIcon },
-  { label: 'Services', to: '/services', Icon: StackIcon },
-  { label: 'Showcase', to: '/showcase', Icon: CupIcon },
-  { label: 'Testimonials', to: '/testimonials', Icon: StarIcon },
+  { label: 'Teaching', to: '/teaching', Icon: StackIcon },
+  { label: 'Experience', to: '/experience', Icon: BriefcaseIcon },
+  { label: 'Awards', to: '/awards', Icon: StarIcon },
   { label: 'About', to: '/about', Icon: UserIcon },
   { label: 'FAQs / Contact', to: '/contact', Icon: MessageIcon },
 ] as const

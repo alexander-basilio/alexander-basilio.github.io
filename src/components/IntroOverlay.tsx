@@ -4,8 +4,7 @@ import { profile } from '@/data/profile'
 /**
  * IntroOverlay - "the workflow writes the line".
  *
- * The site's own pitch is "One trigger fires. Everything else runs itself.", so
- * the intro is a workflow execution, drawn the way n8n draws one: a half-pill
+ * The intro is a workflow execution, drawn the way n8n draws one: a half-pill
  * trigger node, square step nodes, thin grey connectors, and the run streaming
  * through them left to right. Each node lights as the execution reaches it and
  * earns a green check; the headline is written by the same progress, one word
@@ -49,10 +48,10 @@ const easeInOut = (t: number) =>
 
 /** The four steps of the run. Icons are Tabler outlines, 24-unit grid. */
 const STEPS = [
-  { label: 'Lead comes in', trigger: true, d: 'M13 3l0 7l6 0l-8 11l0 -7l-6 0l8 -11' },
-  { label: 'Tag & route', trigger: false, d: 'M4 4m0 2a2 2 0 0 1 2 -2h4.5a2 2 0 0 1 1.4 .6l7 7a2 2 0 0 1 0 2.8l-4.5 4.5a2 2 0 0 1 -2.8 0l-7 -7a2 2 0 0 1 -.6 -1.4v-4.5M8 8h.01' },
-  { label: 'Follow up', trigger: false, d: 'M3 7a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v10a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-10M3 7l9 6l9 -6' },
-  { label: 'Call booked', trigger: false, d: 'M4 7a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2v-12M16 3v4M8 3v4M4 11h16M9 16l2 2l4 -4' },
+  { label: 'Ask', trigger: true, d: 'M13 3l0 7l6 0l-8 11l0 -7l-6 0l8 -11' },
+  { label: 'Learn', trigger: false, d: 'M3 19a9 9 0 0 1 9 0a9 9 0 0 1 9 0M3 6a9 9 0 0 1 9 0a9 9 0 0 1 9 0M3 6v13M12 6v13M21 6v13' },
+  { label: 'Build', trigger: false, d: 'M7 8l-4 4l4 4M17 8l4 4l-4 4M14 4l-4 16' },
+  { label: 'Teach', trigger: false, d: 'M22 9l-10 -4l-10 4l10 4l10 -4v6M6 10.6v5.4a6 3 0 0 0 12 0v-5.4' },
 ] as const
 
 const shouldRun =
@@ -308,7 +307,7 @@ export default function IntroOverlay() {
       succeed(n - 1)
       status.classList.add('is-done')
       const label = status.querySelector<HTMLElement>('.boot__status-text')
-      if (label) label.textContent = 'Workflow executed successfully'
+      if (label) label.textContent = 'Ready'
       await wait(LOCK)
       if (cancelled) return
 
@@ -395,7 +394,7 @@ export default function IntroOverlay() {
 
         <span className="boot__status" ref={statusRef}>
           <i className="boot__status-dot" />
-          <span className="boot__status-text">Executing workflow</span>
+          <span className="boot__status-text">Getting ready</span>
         </span>
       </div>
     </div>
