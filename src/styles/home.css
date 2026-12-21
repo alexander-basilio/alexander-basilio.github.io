@@ -204,9 +204,9 @@
   gap: clamp(16px, 2vw, 32px);
 }
 
-.home__showcase > .bento { min-height: 0; }
+.home__showcase > .showcase { min-height: 0; }
 @media (min-width: 1100px) {
-  .home__showcase > .bento { height: 100%; }
+  .home__showcase > .showcase { height: 100%; }
 }
 
 /* ---------- Autopilot in compact mode ----------

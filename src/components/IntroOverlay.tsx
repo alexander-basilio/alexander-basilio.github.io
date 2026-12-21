@@ -54,10 +54,36 @@ const STEPS = [
   { label: 'Teach', trigger: false, d: 'M22 9l-10 -4l-10 4l10 4l10 -4v6M6 10.6v5.4a6 3 0 0 0 12 0v-5.4' },
 ] as const
 
+/** Set once the intro has played, so it runs once per visit, not on every
+ *  return to Home. Storage can throw (private modes, blocked cookies); then
+ *  the intro simply plays. */
+const SEEN_KEY = 'intro-seen'
+const seen = () => {
+  try {
+    return sessionStorage.getItem(SEEN_KEY) === '1'
+  } catch {
+    return false
+  }
+}
+const markSeen = () => {
+  try {
+    sessionStorage.setItem(SEEN_KEY, '1')
+  } catch {
+    /* nothing to remember with */
+  }
+}
+
+/** Fonts get this long before the run starts without them. */
+const FONT_WAIT_MS = 500
+/** Whatever happens, the page is handed back this long after the run is due
+ *  to end: a stalled frame loop must never leave a blank page. */
+const SAFETY_MS = 1200
+
 const shouldRun =
   typeof window !== 'undefined' &&
   !window.matchMedia('(prefers-reduced-motion: reduce)').matches &&
-  window.location.pathname === '/'
+  window.location.pathname === '/' &&
+  !seen()
 
 // Two classes, because the page and the headline are handed back at different
 // moments: `is-intro` holds the whole page, `is-intro-head` holds only the real
@@ -112,8 +138,44 @@ export default function IntroOverlay() {
       return a
     }
 
+    markSeen()
+
+    // Any click, tap, key or scroll skips straight to the page. The click that
+    // skips is swallowed: the page is invisible under the intro, so letting it
+    // through would open whatever link happened to sit under the pointer.
+    const SKIP_EVENTS = ['pointerdown', 'keydown', 'wheel', 'touchstart'] as const
+    let safety = 0
+    const detach = () => {
+      SKIP_EVENTS.forEach((e) => window.removeEventListener(e, skip))
+      clearTimeout(safety)
+    }
+    const swallowClick = () => {
+      const block = (e: Event) => {
+        e.preventDefault()
+        e.stopPropagation()
+      }
+      window.addEventListener('click', block, { capture: true, once: true })
+      window.setTimeout(() => window.removeEventListener('click', block, { capture: true }), 600)
+    }
+    const skip = (e?: Event) => {
+      detach()
+      if (cancelled) return
+      if (e && (e.type === 'pointerdown' || e.type === 'touchstart')) swallowClick()
+      cancelled = true
+      cancelAnimationFrame(raf)
+      timers.forEach(clearTimeout)
+      anims.forEach((a) => a.cancel())
+      release()
+      releaseHead()
+      setGone(true)
+    }
+    SKIP_EVENTS.forEach((e) => window.addEventListener(e, skip, { passive: true }))
+    safety = window.setTimeout(skip, IGNITE_MS + RUN_MS + LOCK_MS + FLY_MS + FONT_WAIT_MS + SAFETY_MS)
+
     const run = async () => {
-      if (document.fonts?.ready) await document.fonts.ready
+      if (document.fonts?.ready) {
+        await Promise.race([document.fonts.ready, wait(FONT_WAIT_MS)])
+      }
       if (cancelled) return
 
       // Phones get the same sequence at two-thirds speed: a thumb is waiting.
@@ -340,12 +402,14 @@ export default function IntroOverlay() {
       await wait(150)
       if (cancelled) return
       releaseHead()
+      detach()
       setGone(true)
     }
 
     void run()
 
     return () => {
+      detach()
       cancelled = true
       cancelAnimationFrame(raf)
       timers.forEach(clearTimeout)

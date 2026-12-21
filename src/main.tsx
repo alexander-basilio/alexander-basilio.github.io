@@ -40,6 +40,7 @@ import './styles/mobile-app.css'
 import './styles/a11y.css'
 // Apple design pass - an overlay on everything above; perf.css still wins.
 import './styles/apple.css'
+import './styles/showcase.css'
 // Mobile motion + component pass on top of it (phone shell only).
 import './styles/mobile-pass.css'
 // Last: the perf tiers only ever turn things OFF, so they must win.

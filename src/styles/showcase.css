@@ -1,0 +1,195 @@
+/* ============================================
+   HOME SHOWCASE - one project leads, the rest is an index
+   Desktop only (>= 1100px); phones render HomeExplore instead.
+
+   Left, about three fifths: the featured project's screenshot at a size
+   where the screen can be read, with its name and one line under it.
+   Right: the other pages as a ruled list - name, one line, arrow. The
+   screenshot carries the colour; the index stays quiet so it never competes.
+   Nothing here animates on its own; hover only shifts tone.
+   ============================================ */
+.showcase {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: clamp(12px, 1.2vw, 20px);
+  min-height: 0;
+  min-width: 0;
+  height: 100%;
+}
+
+/* ---------- Featured project ---------- */
+.showcase__feature {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  gap: clamp(10px, 1.4vh, 16px);
+  min-height: 0;
+  padding: clamp(10px, 1vw, 14px);
+  border-radius: var(--radius-card);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  color: inherit;
+  text-decoration: none;
+  box-shadow: 0 1px 1.5px rgba(6, 12, 26, 0.04), 0 10px 30px -18px rgba(6, 12, 26, 0.28);
+  transition: border-color var(--dur-fast) var(--ease-out), box-shadow var(--dur-med) var(--ease-out);
+}
+.showcase__feature:hover {
+  border-color: var(--line-strong);
+  box-shadow: 0 1px 1.5px rgba(6, 12, 26, 0.05), 0 18px 40px -20px rgba(6, 12, 26, 0.38);
+}
+.showcase__feature:focus-visible { outline: 2px solid var(--orange); outline-offset: 3px; }
+
+/* The screen fills whatever height the row gives it and crops from the top,
+   where the app's header and menu are - the part that says what it is. */
+.showcase__shot {
+  display: block;
+  min-height: 0;
+  overflow: hidden;
+  border-radius: calc(var(--radius-card) - 8px);
+  background: var(--white);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+.showcase__shot img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top left;
+}
+
+.showcase__caption {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 0 clamp(4px, 0.5vw, 8px) clamp(2px, 0.4vh, 6px);
+}
+.showcase__text { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.showcase__title {
+  font-size: clamp(18px, 1.35vw, 24px);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.15;
+  color: var(--navy);
+}
+.showcase__desc {
+  max-width: 60ch;
+  font-size: clamp(13px, 0.85vw, 15px);
+  line-height: 1.45;
+  color: var(--muted);
+}
+.showcase__more {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex: none;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--orange-ink);
+  white-space: nowrap;
+}
+.showcase__more svg { transition: transform var(--dur-med) var(--ease-out); }
+.showcase__feature:hover .showcase__more svg { transform: translate(2px, -2px); }
+
+/* ---------- Index ---------- */
+.showcase__index {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  margin: 0;
+  padding: 0 clamp(6px, 0.6vw, 10px);
+  list-style: none;
+  border-radius: var(--radius-card);
+  background: var(--paper);
+  border: 1px solid var(--line);
+}
+.showcase__index > li { display: flex; flex: 1 1 0; min-height: 0; }
+.showcase__index > li + li { border-top: 1px solid var(--line); }
+
+.showcase__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex: 1 1 auto;
+  min-height: 56px;
+  padding: clamp(8px, 1.2vh, 14px) clamp(8px, 0.8vw, 14px);
+  margin: 0 calc(-1 * clamp(6px, 0.6vw, 10px));
+  color: inherit;
+  text-decoration: none;
+  transition: background var(--dur-fast) var(--ease-out);
+}
+.showcase__index > li:first-child .showcase__row { border-radius: var(--radius-card) var(--radius-card) 0 0; }
+.showcase__index > li:last-child .showcase__row { border-radius: 0 0 var(--radius-card) var(--radius-card); }
+.showcase__row:hover { background: var(--tint); }
+.showcase__row:focus-visible { outline: 2px solid var(--orange); outline-offset: -2px; }
+
+.showcase__row-text { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.showcase__row-title {
+  font-size: clamp(16px, 1.1vw, 19px);
+  font-weight: 600;
+  letter-spacing: -0.012em;
+  line-height: 1.2;
+  color: var(--navy);
+}
+.showcase__row-desc {
+  font-size: clamp(13px, 0.8vw, 14px);
+  line-height: 1.4;
+  color: var(--muted);
+}
+/* Visible at rest, so the rows read as links before anyone hovers. */
+.showcase__arrow {
+  flex: none;
+  color: var(--orange-ink);
+  opacity: 0.55;
+  transition: opacity var(--dur-fast) var(--ease-out), transform var(--dur-med) var(--ease-out);
+}
+.showcase__row:hover .showcase__arrow { opacity: 1; transform: translate(2px, -2px); }
+
+@media (prefers-reduced-motion: reduce) {
+  .showcase__arrow, .showcase__more svg { transition: none; }
+}
+
+/* ---------- When Home has to scroll ----------
+   Home is laid out to the panel box, which works down to about 720px of
+   height. Below that (a 1366x640 laptop, a docked browser) the bands would
+   be crushed, so the panel scrolls instead and the screenshot keeps a real
+   shape. The same applies when the text-size setting is on (see a11y.css). */
+@media (min-width: 1100px) and (max-height: 720px) {
+  .shell__panel[data-fixed='true'] { overflow-y: auto; }
+  .home { height: auto; grid-template-rows: auto auto auto; }
+  .home__glass--showcase { height: auto; }
+  .home__showcase > .showcase { height: auto; }
+}
+@media (min-width: 1100px) and (max-height: 720px) {
+  .showcase__shot { aspect-ratio: 16 / 9; }
+  .showcase__index > li { flex: none; }
+}
+:root[data-a11y-text] .showcase__shot { aspect-ratio: 16 / 9; }
+:root[data-a11y-text] .showcase__index > li { flex: none; }
+
+/* ---------- Skills strip ----------
+   It used to loop forever. Now it holds still: one wrapped row of names on
+   desktop, a row you swipe yourself on phones. It is a real list now, so
+   the browser's default list margins and markers are cleared. */
+.home .tools-marquee__track {
+  margin: 0;
+  list-style: none;
+  animation: none;
+  width: auto;
+  flex-wrap: wrap;
+  column-gap: clamp(18px, 1.8vw, 30px);
+  row-gap: 10px;
+  padding: 12px clamp(14px, 1.4vw, 22px);
+  will-change: auto;
+}
+/* The hairline dividers were for a single moving row; wrapped, they dangle
+   at line ends. Spacing separates the names instead. */
+@media (min-width: 1100px) {
+  .home .tools-marquee__item { padding-right: 0; }
+  .home .tools-marquee__item::after { display: none; }
+}
+@media (max-width: 1099px) {
+  .home .tools-marquee { overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; }
+  .home .tools-marquee::-webkit-scrollbar { display: none; }
+  .home .tools-marquee__track { flex-wrap: nowrap; width: max-content; }
+}

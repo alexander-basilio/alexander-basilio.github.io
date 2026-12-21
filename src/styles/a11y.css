@@ -219,7 +219,7 @@
 :root[data-a11y-text='xl'] .rail__inner,
 :root[data-a11y-text='xl'] .shell__panel > * { zoom: 1.25; }
 :root[data-a11y-text] .shell__panel[data-fixed='true'] { overflow-y: auto; }
-:root[data-a11y-text] .home__showcase > .bento { height: auto; }
+:root[data-a11y-text] .home__showcase > .showcase { height: auto; }
 
 /* High contrast: the muted grey climbs to near-ink and hairlines darken. */
 :root[data-a11y-contrast='true'] {

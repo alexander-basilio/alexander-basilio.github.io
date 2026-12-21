@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { SealCheck, CaretRight, Stack, Briefcase, Trophy } from '@/components/slab'
+import { SealCheck, CaretRight } from '@/components/slab'
 import { profile } from '@/data/profile'
 import { projects } from '@/data/projects'
 import QuickMenu from './QuickMenu'
@@ -51,9 +51,10 @@ const featured = projects[0]
 
 const TILES = [
   { n: '01', label: 'Projects', to: '/projects', title: 'Things I have built', desc: 'Apps, websites and student STEM work.', img: '/shots/pos/order.webp' },
-  { n: '02', label: 'Teaching', to: '/teaching', title: 'Plan. Teach. Mentor.', desc: 'Science, research and programming.', Icon: Stack },
-  { n: '03', label: 'Experience', to: '/experience', title: 'Five years in the classroom', desc: 'Senior High School and college.', Icon: Briefcase, accent: true },
-  { n: '04', label: 'Awards', to: '/awards', title: 'Outstanding Teacher 2026', desc: 'Awards, scholarship and licensure.', Icon: Trophy },
+  // Real photos, cropped by `pos` so the subject stays in frame.
+  { n: '02', label: 'Teaching', to: '/teaching', title: 'Plan. Teach. Mentor.', desc: 'Science, research and programming.', img: '/photos/teaching-class.jpg', pos: '50% 40%' },
+  { n: '03', label: 'Experience', to: '/experience', title: 'Five years in the classroom', desc: 'Senior High School and college.', img: '/photos/experience-graduation.jpg', pos: '50% 62%' },
+  { n: '04', label: 'Awards', to: '/awards', title: 'Outstanding Teacher 2026', desc: 'Awards, scholarship and licensure.', img: '/photos/awards-outstanding-teacher.jpg', pos: '42% 55%' },
   { n: '05', label: 'About', to: '/about', title: `Hi, I'm ${profile.firstName}.`, desc: 'Engineer by training, teacher by work.', img: profile.portraitSrc },
 ] as const
 
@@ -66,12 +67,10 @@ export function HomeExplore() {
       <ul className="htiles" role="list">
         {TILES.map((t) => (
           <li key={t.to}>
-            <Link to={t.to} className={`htile${'accent' in t && t.accent ? ' htile--accent' : ''}`}>
-              {'img' in t ? (
-                <span className="htile__media"><img className="htile__img" src={t.img} alt="" loading="lazy" /></span>
-              ) : (
-                <span className="htile__media htile__glyph"><t.Icon size={52} weight="duotone" aria-hidden="true" /></span>
-              )}
+            <Link to={t.to} className="htile">
+              <span className="htile__media">
+                <img className="htile__img" src={t.img} alt="" loading="lazy" style={'pos' in t ? { objectPosition: t.pos } : undefined} />
+              </span>
               <span className="htile__body">
                 <span className="htile__n">{t.n} {t.label}</span>
                 <span className="htile__title">{t.title}</span>
