@@ -126,7 +126,9 @@ export const projects: Project[] = [
       'A Windows app with a matching page for the iPhone Home Screen. A photo goes to the PC over the home Wi-Fi, where the text is read and saved as a document. Nothing is sent to an online service.',
     points: [
       'Builds a real table from rows and columns, even when the picture has no table lines.',
-      'Straightens tilted and sideways photos before working out the table.',
+      'Takes a new photo with the iPhone camera, or uses ones already saved.',
+      'Flattens pages photographed at an angle, so rows line up before the table is worked out.',
+      'Warns when a photo is blurry and highlights words that were hard to read.',
       'In Excel, amounts become numbers, while codes and phone numbers stay as text.',
       'Any word or cell can be corrected, and a table can be switched to plain text and back.',
       'Several photos can go into one file, with a page or sheet for each.',
@@ -138,7 +140,7 @@ export const projects: Project[] = [
     images: [
       { src: '/shots/textjar/phone.webp', alt: 'Sample stock count without table lines, beside the table TextJar made from it on a phone screen' },
       { src: '/shots/textjar/result.webp', alt: 'PC window with the finished table ready to check and correct' },
-      { src: '/shots/textjar/send.webp', alt: 'Phone screens for choosing a format and for checking the result' },
+      { src: '/shots/textjar/send.webp', alt: 'Phone screens for taking or choosing photos and for checking the result' },
       { src: '/shots/textjar/dark.webp', alt: 'PC window in dark mode with the QR code that connects an iPhone' },
     ],
   },
