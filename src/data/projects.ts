@@ -7,7 +7,7 @@
  * Cards with screenshots are two columns wide, so keep the wide ones in pairs
  * or follow one with two small cards to fill the row.
  */
-import { Storefront, PianoKeys, Browser, Cpu, Trophy, MagnifyingGlass, ChalkboardTeacher, type Icon } from '@/components/slab'
+import { Storefront, PianoKeys, FilmStrip, Browser, Cpu, Trophy, MagnifyingGlass, ChalkboardTeacher, type Icon } from '@/components/slab'
 import { skills, type Skill } from '@/data/skills'
 
 export type ProjectCat = 'software' | 'stem' | 'teaching'
@@ -86,6 +86,32 @@ export const projects: Project[] = [
       { src: '/shots/keystage/steps.webp', alt: 'Step grid with a beat made of drums and recorded sounds' },
       { src: '/shots/keystage/record.webp', alt: 'Naming a newly recorded sound before saving it to a pad' },
       { src: '/shots/keystage/sounds.webp', alt: 'Sound library grouped by collection, with categories on the side' },
+    ],
+  },
+  {
+    id: 'clipjar',
+    cat: 'software',
+    kicker: 'Windows app',
+    title: 'ClipJar',
+    desc: 'Save videos and convert media files on your own PC, with a jar that fills as they finish.',
+    about:
+      'A Windows desktop app that downloads videos and converts video and audio files. Conversions run on the PC itself, so they work without internet and the original files stay unchanged.',
+    points: [
+      'Runs several downloads side by side, from single links or a whole playlist.',
+      'Converts to 12 formats, including MP4, MKV, WebM, GIF, MP3, WAV and FLAC.',
+      'A tracker counts downloads, conversions, items done today and total size.',
+      'A searchable history opens finished files or shows them in their folder.',
+      'Errors are explained in plain words, with a button to try again.',
+      'Light and dark modes that follow Windows or stay as you set them.',
+    ],
+    tags: ['Electron', 'JavaScript', 'Node.js', 'FFmpeg', 'yt-dlp'],
+    Icon: FilmStrip,
+    logos: [skills.html, skills.css, skills.js],
+    images: [
+      { src: '/shots/clipjar/download.webp', alt: 'Download screen with three videos in progress and two finished' },
+      { src: '/shots/clipjar/dark.webp', alt: 'The Download screen in dark mode' },
+      { src: '/shots/clipjar/convert.webp', alt: 'Convert screen with finished and running conversions' },
+      { src: '/shots/clipjar/history.webp', alt: 'History of finished downloads and conversions' },
     ],
   },
   {
