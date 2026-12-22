@@ -7,7 +7,7 @@
  * Cards with screenshots are two columns wide, so keep the wide ones in pairs
  * or follow one with two small cards to fill the row.
  */
-import { Storefront, PianoKeys, FilmStrip, Browser, Cpu, Trophy, MagnifyingGlass, ChalkboardTeacher, type Icon } from '@/components/slab'
+import { Storefront, PianoKeys, FilmStrip, Scan, Browser, Cpu, Trophy, MagnifyingGlass, ChalkboardTeacher, type Icon } from '@/components/slab'
 import { skills, type Skill } from '@/data/skills'
 
 export type ProjectCat = 'software' | 'stem' | 'teaching'
@@ -114,6 +114,32 @@ export const projects: Project[] = [
       { src: '/shots/clipjar/dark.webp', alt: 'The Download screen in dark mode' },
       { src: '/shots/clipjar/convert.webp', alt: 'Convert screen with finished and running conversions' },
       { src: '/shots/clipjar/history.webp', alt: 'History of finished downloads and conversions' },
+    ],
+  },
+  {
+    id: 'textjar',
+    cat: 'software',
+    kicker: 'iPhone and Windows',
+    title: 'TextJar',
+    desc: 'Photograph a page on an iPhone and get a Word, PDF or Excel file on the PC.',
+    about:
+      'A Windows app with a matching page for the iPhone Home Screen. A photo goes to the PC over the home Wi-Fi, where the text is read and saved as a document. Nothing is sent to an online service.',
+    points: [
+      'Builds a real table from rows and columns, even when the picture has no table lines.',
+      'Straightens tilted and sideways photos before working out the table.',
+      'In Excel, amounts become numbers, while codes and phone numbers stay as text.',
+      'Any word or cell can be corrected, and a table can be switched to plain text and back.',
+      'Several photos can go into one file, with a page or sheet for each.',
+      'The iPhone connects by scanning a QR code, and a new code disconnects old phones.',
+    ],
+    tags: ['Electron', 'JavaScript', 'Node.js', 'PaddleOCR', 'ONNX Runtime'],
+    Icon: Scan,
+    logos: [skills.html, skills.css, skills.js],
+    images: [
+      { src: '/shots/textjar/phone.webp', alt: 'Sample stock count without table lines, beside the table TextJar made from it on a phone screen' },
+      { src: '/shots/textjar/result.webp', alt: 'PC window with the finished table ready to check and correct' },
+      { src: '/shots/textjar/send.webp', alt: 'Phone screens for choosing a format and for checking the result' },
+      { src: '/shots/textjar/dark.webp', alt: 'PC window in dark mode with the QR code that connects an iPhone' },
     ],
   },
   {
