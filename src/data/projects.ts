@@ -7,7 +7,7 @@
  * Cards with screenshots are two columns wide, so keep the wide ones in pairs
  * or follow one with two small cards to fill the row.
  */
-import { Storefront, Browser, Cpu, Trophy, MagnifyingGlass, ChalkboardTeacher, type Icon } from '@/components/slab'
+import { Storefront, PianoKeys, Browser, Cpu, Trophy, MagnifyingGlass, ChalkboardTeacher, type Icon } from '@/components/slab'
 import { skills, type Skill } from '@/data/skills'
 
 export type ProjectCat = 'software' | 'stem' | 'teaching'
@@ -58,6 +58,34 @@ export const projects: Project[] = [
       { src: '/shots/pos/receipt.webp', alt: 'Finished order with its receipt' },
       { src: '/shots/pos/inventory.webp', alt: 'Inventory table with item codes, pack sizes, costs and low-stock labels' },
       { src: '/shots/pos/recipe.webp', alt: 'Recipe of a drink by size, with the ingredient cost of each' },
+    ],
+  },
+  {
+    id: 'keystage',
+    cat: 'software',
+    kicker: 'iPad app',
+    title: 'KeyStage',
+    desc: 'Plug a piano into an iPad and play it through new sounds, pads and beats.',
+    about:
+      'An iPad app for playing a digital piano live. Connect the piano with a MIDI cable, choose a sound, and play ambient pads and drums from the same screen. Delay and reverb are built in.',
+    points: [
+      'Comes with more than 150 sounds and opens any SoundFont (.sf2) file.',
+      'Four sounds can play at once, each with its own fader and octave.',
+      'Four presets keep whole setups of sounds, effects and beats one tap apart.',
+      'Ambient pads in all 12 keys sit next to the drum pads, so both are within reach while playing.',
+      'Beats can be built on a 16-step grid, or started from a ready-made groove.',
+      'Records short sounds with the microphone and turns them into pads for the beat.',
+      'Audio buffer can go as low as 64 frames to keep the delay between key and sound short.',
+      'Mixer-style faders, with light and dark modes for bright rooms and dim stages.',
+    ],
+    tags: ['Swift', 'SwiftUI', 'AVAudioEngine', 'Core MIDI', 'SoundFont'],
+    Icon: PianoKeys,
+    images: [
+      { src: '/shots/keystage/play.webp', alt: 'Play screen with ambient pads, drum pads, volume faders and piano keys' },
+      { src: '/shots/keystage/dark.webp', alt: 'The same Play screen in dark mode' },
+      { src: '/shots/keystage/steps.webp', alt: 'Step grid with a beat made of drums and recorded sounds' },
+      { src: '/shots/keystage/record.webp', alt: 'Naming a newly recorded sound before saving it to a pad' },
+      { src: '/shots/keystage/sounds.webp', alt: 'Sound library grouped by collection, with categories on the side' },
     ],
   },
   {
