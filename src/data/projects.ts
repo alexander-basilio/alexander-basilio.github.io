@@ -45,6 +45,7 @@ export const projects: Project[] = [
       'Prints on 58 mm and 80 mm Bluetooth receipt printers, or shares the receipt as a picture.',
       'Staff sign in with their own PIN. Voids need a manager PIN, and each one is logged.',
       'Every sale updates stock, the cash drawer and the reports, which export to Excel.',
+      'Each drink has a recipe by size, so a sale takes its syrup and milk out of stock by the mL. A bottle comes off the count once all of it is used.',
       'Comes with a printable user guide for cashiers and managers.',
     ],
     tags: ['Flutter', 'Dart', 'SQLite', 'Bluetooth printing', 'Excel export'],
@@ -55,7 +56,8 @@ export const projects: Project[] = [
       { src: '/shots/pos/drink.webp', alt: 'Choosing the size and add-ons of a drink' },
       { src: '/shots/pos/checkout.webp', alt: 'Checkout screen working out the change' },
       { src: '/shots/pos/receipt.webp', alt: 'Finished order with its receipt' },
-      { src: '/shots/pos/inventory.webp', alt: 'Inventory list with low-stock labels' },
+      { src: '/shots/pos/inventory.webp', alt: 'Inventory table with item codes, pack sizes, costs and low-stock labels' },
+      { src: '/shots/pos/recipe.webp', alt: 'Recipe of a drink by size, with the ingredient cost of each' },
     ],
   },
   {
