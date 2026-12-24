@@ -1,0 +1,25 @@
+/* Christmas touches. public/theme.js switches them on from December 1 to January 6. */
+[data-season='christmas'] body::before {
+  content: '';
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 720; /* above the rail (700), below pop-ups and the intro */
+  height: 30px;
+  background: url('/season/lights.svg') repeat-x center top;
+  pointer-events: none;
+}
+[data-season='christmas'][data-theme='dark'] body::before { filter: drop-shadow(0 0 5px rgba(255, 200, 110, 0.55)); }
+
+/* A holly sprig on the photo. */
+[data-season='christmas'] .rail__avatar { overflow: visible; }
+[data-season='christmas'] .rail__avatar::before { display: none; }
+[data-season='christmas'] .rail__avatar::after,
+[data-season='christmas'] .hprofile::after {
+  content: '';
+  position: absolute;
+  background: url('/season/holly.svg') center / contain no-repeat;
+  pointer-events: none;
+}
+[data-season='christmas'] .rail__avatar::after { right: 2%; bottom: 2%; width: 30%; height: 25%; }
+[data-season='christmas'] .hprofile { position: relative; }
+[data-season='christmas'] .hprofile::after { left: 36px; top: 36px; width: 26px; height: 22px; }
