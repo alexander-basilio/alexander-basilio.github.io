@@ -1,6 +1,6 @@
 # Alexander Basilio - Portfolio
 
-My personal portfolio: teaching, research coaching and software projects.
+My personal portfolio: teaching, research coaching and app projects.
 
 ```powershell
 npm install

@@ -50,9 +50,8 @@ export const projects: Project[] = [
       'Batches of tea and pearls can be any size: the ingredients and steps adjust, and the app shows how long each stays good.',
       'Comes with a printable user guide for cashiers and managers.',
     ],
-    tags: ['Flutter', 'Dart', 'SQLite', 'Bluetooth printing', 'Excel export'],
+    tags: ['Coded with AI', 'Flutter', 'Dart', 'SQLite', 'Bluetooth printing', 'Excel export'],
     Icon: Storefront,
-    logos: [skills.flutter],
     images: [
       { src: '/shots/pos/order.webp', alt: 'New Order screen with two unfinished orders on top, the food menu and the current order' },
       { src: '/shots/pos/drink.webp', alt: 'Choosing the size and add-ons of a drink' },
@@ -81,7 +80,7 @@ export const projects: Project[] = [
       'Audio buffer can go as low as 64 frames to keep the delay between key and sound short.',
       'Mixer-style faders, green lights on everything that is switched on, and light and dark modes for bright rooms and dim stages.',
     ],
-    tags: ['Swift', 'SwiftUI', 'AVAudioEngine', 'Core MIDI', 'SoundFont'],
+    tags: ['Coded with AI', 'Swift', 'SwiftUI', 'AVAudioEngine', 'Core MIDI', 'SoundFont'],
     Icon: PianoKeys,
     images: [
       { src: '/shots/keystage/play.webp', alt: 'Play screen with a live ambient pad, a beat playing, drum pads and green status lights' },
@@ -108,7 +107,7 @@ export const projects: Project[] = [
       'Errors are explained in plain words, with a button to try again.',
       'Light and dark modes that follow Windows or stay as you set them.',
     ],
-    tags: ['Electron', 'JavaScript', 'Node.js', 'FFmpeg', 'yt-dlp'],
+    tags: ['Coded with AI', 'Electron', 'JavaScript', 'Node.js', 'FFmpeg', 'yt-dlp'],
     Icon: FilmStrip,
     logos: [skills.html, skills.css, skills.js],
     images: [
@@ -136,7 +135,7 @@ export const projects: Project[] = [
       'Several photos can go into one file, with a page or sheet for each.',
       'The iPhone connects by scanning a QR code, and a new code disconnects old phones.',
     ],
-    tags: ['Electron', 'JavaScript', 'Node.js', 'PaddleOCR', 'ONNX Runtime'],
+    tags: ['Coded with AI', 'Electron', 'JavaScript', 'Node.js', 'PaddleOCR', 'ONNX Runtime'],
     Icon: Scan,
     logos: [skills.html, skills.css, skills.js],
     images: [
@@ -151,15 +150,15 @@ export const projects: Project[] = [
     cat: 'software',
     kicker: 'Website',
     title: 'This portfolio',
-    desc: 'The site you are on: one home for my teaching, research and software work.',
+    desc: 'The site you are on: one home for my teaching, research and app projects.',
     about:
-      'A personal site that brings my classroom work and my software together. It is built on the Brewed Ops portfolio template, with the pages reshaped around teaching.',
+      'A personal site that brings my classroom work and my app projects together. It is built on the Brewed Ops portfolio template, with the pages reshaped around teaching.',
     points: [
       'Separate layouts for computers and phones, in light and dark themes.',
       'Text size, contrast and motion settings for visitors who need them.',
       'New projects are added in one file and show up across the site.',
     ],
-    tags: ['React', 'TypeScript', 'Vite', 'CSS'],
+    tags: ['Coded with AI', 'React', 'TypeScript', 'Vite', 'CSS'],
     Icon: Browser,
     logos: [skills.html, skills.css, skills.js],
     images: [

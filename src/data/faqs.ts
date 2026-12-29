@@ -16,8 +16,8 @@ export const FAQS: QA[] = [
     a: 'Yes. I have coached and mentored students for STEM, science and research events, and served as a trainer and assessor for Festival of Talents qualifiers.',
   },
   {
-    q: 'What do you build with?',
-    a: 'Python, HTML, CSS, JavaScript, C/C++ and Arduino, plus Flutter for my point-of-sale app. The Projects page shows the work.',
+    q: 'What can you program in?',
+    a: 'Java, C/C++, Arduino, JavaScript, HTML and CSS. For the apps on the Projects page, I planned and directed the work, and an AI coding assistant (Claude) wrote the code.',
   },
   {
     q: 'Where are you based?',

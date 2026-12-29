@@ -50,7 +50,7 @@ export function HomeStats() {
 const featured = projects[0]
 
 const TILES = [
-  { n: '01', label: 'Projects', to: '/projects', title: 'Things I have built', desc: 'Apps, websites and student STEM work.', img: '/shots/pos/order.webp' },
+  { n: '01', label: 'Projects', to: '/projects', title: 'Projects I have led', desc: 'Apps, websites and student STEM work.', img: '/shots/pos/order.webp' },
   // Real photos, cropped by `pos` so the subject stays in frame.
   { n: '02', label: 'Teaching', to: '/teaching', title: 'Plan. Teach. Mentor.', desc: 'Science, research and programming.', img: '/photos/teaching-class.jpg', pos: '50% 40%' },
   { n: '03', label: 'Experience', to: '/experience', title: 'Five years in the classroom', desc: 'Senior High School and college.', img: '/photos/experience-graduation.jpg', pos: '50% 62%' },

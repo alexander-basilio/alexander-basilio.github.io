@@ -173,7 +173,7 @@ export default function ProjectsGrid() {
         <h1 className="pgrid__title" id="projects-title">
           Built for work, for class and for students.
         </h1>
-        <p className="pgrid__lede">Software I have made and the STEM work I have led. Open a card for the details.</p>
+        <p className="pgrid__lede">Apps I planned and directed, with AI writing the code, and the STEM work I have led. Open a card for the details.</p>
       </header>
 
       {phone && (

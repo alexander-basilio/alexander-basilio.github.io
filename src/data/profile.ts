@@ -55,9 +55,9 @@ export const profile: Profile = {
   ],
   // The intro types this line, then flies it into the Home headline.
   // If you change it, retune --headline-em in src/styles/mobile-pass.css.
-  displayName: { line1: 'I teach science.', line2: 'I write code.' },
+  displayName: { line1: 'I teach science.', line2: 'I teach code.' },
   hero: {
-    body: 'Computer Engineering graduate and STEM educator from Cavite. I teach science, research and programming, coach student competitors, and build apps for small businesses.',
+    body: 'Computer Engineering graduate and STEM educator from Cavite. I teach science, research and programming, coach student competitors, and plan apps for small businesses, with AI writing the code.',
   },
   socials: [
     { label: 'LinkedIn profile', href: 'https://www.linkedin.com/in/alexander-basilio-255b5536a', iconPath: '/icons/linkedin.svg' },

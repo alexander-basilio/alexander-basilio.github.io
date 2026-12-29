@@ -30,8 +30,8 @@ const CAPABILITIES: Capability[] = [
   },
   {
     index: '02',
-    title: 'Programmer',
-    marks: [s.python, s.js, s.cpp, s.html, s.css],
+    title: 'Programming teacher',
+    marks: [s.java, s.js, s.cpp, s.html, s.css],
   },
   {
     index: '03',
@@ -62,7 +62,7 @@ export default function AboutGrid() {
         <div className="agrid__copy">
           <p className="agrid__lead">
             I bring engineering into the classroom.
-            <span> And a teacher’s patience into my code.</span>
+            <span> And a teacher’s patience into every project.</span>
           </p>
 
           <p className="agrid__note">

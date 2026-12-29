@@ -67,7 +67,7 @@ export const services: Service[] = [
     note: 'Programming and engineering subjects',
     description: 'Programming and engineering subjects for college students.',
     chip: 'College',
-    logos: [s.python, s.cpp, s.js],
+    logos: [s.java, s.cpp, s.js],
     bullets: ['Programming Logic and Design', 'Discrete Mathematics', 'Digital Signal Processing'],
     Icon: Code,
   },
